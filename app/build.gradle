@@ -34,6 +34,11 @@ android {
     }
 
     buildTypes {
+        // 디버그 빌드는 운영 앱과 별개 앱으로 설치된다 (kr.ediya.ledger.debug) — 운영 장부·설정과 섞이지 않게
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
         release {
             minifyEnabled false
             if (keystorePropsFile.exists()) {
