@@ -1,0 +1,49 @@
+plugins {
+    id "com.android.application"
+}
+
+// 릴리스 서명 정보는 저장소에 올리지 않는다.
+// 프로젝트 루트의 keystore.properties(.gitignore 대상)가 있을 때만 release 빌드에 서명한다 — README "릴리스 빌드" 참고
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace "kr.ediya.ledger"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "kr.ediya.ledger"
+        minSdk 30
+        targetSdk 35
+        versionCode 1          // 릴리스마다 1씩 올린다 (낮거나 같으면 덮어 설치 안 됨)
+        versionName "0.0.1"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile rootProject.file(keystoreProps["storeFile"])
+                storePassword keystoreProps["storePassword"]
+                keyAlias keystoreProps["keyAlias"]
+                keyPassword keystoreProps["keyPassword"]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,4 @@
+# 실행 스크립트 줄바꿈 고정 (윈도우에서 커밋해도 리눅스·맥에서 ./gradlew가 동작하도록)
+gradlew      text eol=lf
+*.bat        text eol=crlf
+*.jar        binary

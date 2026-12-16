@@ -1,0 +1,31 @@
+# ── 빌드 산출물 ──
+.gradle/
+build/
+app/build/
+app/release/
+app/debug/
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ── 로컬 환경 (PC마다 다름) ──
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ── 릴리스 서명: 절대 커밋하지 않는다 ──
+keystore.properties
+*.jks
+*.keystore
+
+# ── 장부 데이터: 앱은 데이터 없이 배포한다 (assets/data_init.json은 빈 장부라 포함) ──
+*.db
+*.db-journal
+*.db.broken-*
+*.db.replaced-*
+/data.json
+/backups/
