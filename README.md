@@ -52,7 +52,7 @@ SDK 경로는 `local.properties`의 `sdk.dir` 또는 환경 변수 `ANDROID_HOME
 
 ```bash
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/app-debug.apk
-./gradlew assembleRelease    # app/build/outputs/apk/release/app-release.apk (서명 설정 시)
+./gradlew assembleRelease    # dist/ediya-ledger-v<버전>.apk (서명 설정 시)
 ```
 
 ### 릴리스 서명 설정
@@ -209,3 +209,10 @@ app/src/main/
 │  └─ www/                      화면 (HTML·CSS·JS, WebView로 표시)
 └─ res/                         앱 이름, 테마, 아이콘
 ```
+
+## 라이선스
+
+[MIT License](LICENSE) — 소스를 자유롭게 사용·수정·배포할 수 있으며, 저작권 표시와 라이선스 문구를 함께 포함해야 합니다. 소프트웨어는 있는 그대로 제공되며 어떠한 보증도 하지 않습니다.
+
+- 이 저장소에는 서명 키와 장부 데이터가 포함되어 있지 않습니다. 소스를 받아 빌드한 APK는 빌드한 사람의 키로 서명되므로, 기존에 설치된 앱을 덮어 업데이트할 수 없습니다.
+- 앱 이름·아이콘에 쓰인 상호(브랜드)는 라이선스 대상이 아니며, 각 상표권자에게 권리가 있습니다.

@@ -47,3 +47,13 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+
+// 릴리스 빌드가 끝나면 APK를 프로젝트 루트 dist/에 버전 이름으로 복사한다 (예: dist/ediya-ledger-v0.0.1.apk)
+def copyReleaseApk = tasks.register("copyReleaseApk", Copy) {
+    from(layout.buildDirectory.dir("outputs/apk/release")) { include "*.apk" }
+    into rootProject.file("dist")
+    rename { "ediya-ledger-v${android.defaultConfig.versionName}.apk" }
+}
+afterEvaluate {
+    tasks.named("assembleRelease") { finalizedBy copyReleaseApk }
+}
